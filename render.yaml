@@ -1,0 +1,31 @@
+# Shunya Bots CRM — free Docker web service on Render.
+# Secrets are prompted once when the Blueprint is first created
+# (sync: false). NEXT_PUBLIC_* values are also Docker build args;
+# set them before the first build. See docs/shunyabots-deploy.md.
+services:
+  - type: web
+    name: shunya-bots-crm
+    runtime: docker
+    plan: free
+    region: oregon
+    healthCheckPath: /api/health
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: commit
+    envVars:
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: ENCRYPTION_KEY
+        sync: false
+      - key: META_APP_SECRET
+        sync: false
+      - key: AUTOMATION_CRON_SECRET
+        sync: false
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+      - key: NEXT_PUBLIC_APP_LOCALE
+        value: en

@@ -40,15 +40,19 @@ is included.
 ```
 
 - `version` is the release from `package.json`.
-- **200** when the app can reach Supabase, **503** with
-  `"status": "degraded"` and `"database": "unreachable"` when it
-  can't. The response never includes error details.
+- The HTTP status is **200** whenever the process can answer, so a
+  platform health check (Render's `healthCheckPath`) stays green if
+  Supabase is paused or briefly unreachable. The JSON `"status"` is
+  `"ok"` when the database answers and `"degraded"` (with
+  `"database": "unreachable"`) when it doesn't. The response never
+  includes error details.
 - The database check is a single `HEAD` query with a 2-second timeout,
   and its result is reused for 5 seconds, so frequent polling costs
   at most one query every 5 seconds per container.
-- The Compose healthcheck uses it, so `docker compose ps` shows the
-  container as `unhealthy` while Supabase is unreachable. Compose does
-  not restart an unhealthy container on its own.
+- The Compose healthcheck reads that JSON `"status"` field, so
+  `docker compose ps` shows the container as `unhealthy` while
+  Supabase is unreachable even though the HTTP status is 200. Compose
+  does not restart an unhealthy container on its own.
 - Point a reverse proxy health check (for example Caddy's
   `health_uri /api/health`) or an uptime monitor at the same path.
 

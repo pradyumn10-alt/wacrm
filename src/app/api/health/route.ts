@@ -16,8 +16,12 @@ const checkDatabase = cacheProbe(
 export async function GET() {
   await connection()
   const report = buildHealthReport(version, await checkDatabase())
+  // HTTP 200 whenever the process can answer. Render treats any
+  // non-2xx health check as a failed instance; a paused free-tier
+  // Supabase project must not fail the deploy or restart-loop the
+  // service. Dependency health stays in `status` / `checks.database`.
   return NextResponse.json(report, {
-    status: report.status === 'ok' ? 200 : 503,
+    status: 200,
     headers: { 'Cache-Control': 'no-store' },
   })
 }

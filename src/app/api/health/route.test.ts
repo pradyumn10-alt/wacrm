@@ -44,12 +44,12 @@ describe('GET /api/health', () => {
     })
   })
 
-  it('returns 503 when the database query fails', async () => {
+  it('returns 200 with a degraded report when the database query fails', async () => {
     db.outcome = {
       error: { message: 'password authentication failed for user "postgres"', code: '28P01' },
     }
     const res = await callHealth()
-    expect(res.status).toBe(503)
+    expect(res.status).toBe(200)
     const body = await res.json()
     expect(body.status).toBe('degraded')
     expect(body.checks).toEqual({ database: 'unreachable' })
@@ -58,7 +58,7 @@ describe('GET /api/health', () => {
   it('never echoes the database error text', async () => {
     db.outcome = new Error('connect ECONNREFUSED 10.0.0.5:5432 key=secret-service-role')
     const res = await callHealth()
-    expect(res.status).toBe(503)
+    expect(res.status).toBe(200)
     const text = await res.text()
     expect(text).not.toMatch(/ECONNREFUSED|10\.0\.0\.5|secret|5432/)
     expect(Object.keys(JSON.parse(text)).sort()).toEqual(['checks', 'status', 'version'])
