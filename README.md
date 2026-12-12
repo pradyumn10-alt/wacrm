@@ -1,10 +1,17 @@
-# wacrm — open-source WhatsApp CRM
+# Shunya Bots CRM
 
-> Free, MIT-licensed, self-hosted CRM for WhatsApp® — shared inbox,
-> contacts, sales pipelines, broadcasts, and no-code automations on the
-> official WhatsApp Business API. Fork it, brand it, host it.
+> Turn missed enquiries into bookings. WhatsApp CRM for
+> [shunyabots.com](https://shunyabots.com), operated by Trust Gem, Pune.
+> Contact [hello@shunyabots.com](mailto:hello@shunyabots.com).
 
-**Website and docs: [wacrm.tech](https://wacrm.tech?utm_source=github&utm_medium=readme)** ·
+This repository is a branded fork of
+[wacrm](https://github.com/ArnasDon/wacrm) by Arnas Donauskas. The MIT
+[LICENSE](./LICENSE) and that upstream copyright stay intact. Deploy
+on Render and Supabase with
+[docs/shunyabots-deploy.md](./docs/shunyabots-deploy.md).
+
+**Website: [shunyabots.com](https://shunyabots.com)** ·
+Upstream docs: [wacrm.tech](https://wacrm.tech?utm_source=github&utm_medium=readme) ·
 [Docs](https://wacrm.tech/docs?utm_source=github&utm_medium=readme) ·
 [Compare with Kommo, Trengo, Chatwoot and others](https://wacrm.tech/alternatives?utm_source=github&utm_medium=readme) ·
 [Guides](https://wacrm.tech/blog?utm_source=github&utm_medium=readme)
@@ -22,13 +29,15 @@
 [![Stars](https://img.shields.io/github/stars/ArnasDon/wacrm?style=social)](https://github.com/ArnasDon/wacrm/stargazers)
 [![Deploy on Hostinger](https://img.shields.io/badge/Deploy_on-Hostinger-673DE6?logo=hostinger&logoColor=white)](https://www.hostinger.com/web-apps-hosting?REFERRALCODE=WACRMHOST)
 
-This repo is the product — clone or fork it to run your own CRM. The
-website, self-host docs and comparison guides are at
-[wacrm.tech](https://wacrm.tech?utm_source=github&utm_medium=readme).
+The sections below describe the upstream wacrm template this fork is
+built from. Upstream website, self-host docs, and comparison guides
+live at [wacrm.tech](https://wacrm.tech?utm_source=github&utm_medium=readme).
+This deployment's product site is [shunyabots.com](https://shunyabots.com).
 
 > **Not to be confused with** the WACRM Chrome extension, the WACRM
 > Shopify app or wacrm.net. Those are separate products with a similar
-> name; this project is the open-source one at wacrm.tech.
+> name. The open-source template is the one at wacrm.tech; this fork is
+> Shunya Bots CRM.
 
 ## How wacrm compares
 
@@ -216,4 +225,6 @@ rather than here. Details in
 
 ## License
 
-[MIT](./LICENSE). Fork it, brand it, host it.
+[MIT](./LICENSE). Copyright (c) 2026 Arnas Donauskas. This fork is
+branded for Shunya Bots (Trust Gem, Pune); the license terms are
+unchanged.

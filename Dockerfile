@@ -4,6 +4,7 @@
 # Stage 1 — install dependencies (cached until package*.json change)
 # ---------------------------------------------------------------
 FROM node:22-alpine AS deps
+RUN apk add --no-cache libc6-compat
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -18,6 +19,7 @@ RUN npm ci
 # must NOT be baked into the image.
 # ---------------------------------------------------------------
 FROM node:22-alpine AS builder
+RUN apk add --no-cache libc6-compat
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
@@ -38,7 +40,10 @@ RUN npm run build
 # Stage 3 — minimal runtime (standalone output)
 # ---------------------------------------------------------------
 FROM node:22-alpine AS runner
+RUN apk add --no-cache libc6-compat
 WORKDIR /app
+# PORT is a default for local `docker run`. Render injects PORT at
+# runtime and that value wins. Do not pin PORT in the start command.
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
@@ -52,4 +57,8 @@ COPY --from=builder --chown=nextjs:nextjs /app/public ./public
 
 USER nextjs
 EXPOSE 3000
-CMD ["node", "server.js"]
+# Docker sets HOSTNAME to the container id, which overrides the ENV
+# above and makes Next's standalone server bind to that name instead
+# of every interface. Force 0.0.0.0 for the node process. `exec` so
+# node receives SIGTERM. PORT is left to the environment (Render).
+CMD ["/bin/sh", "-c", "HOSTNAME=0.0.0.0 exec node server.js"]
